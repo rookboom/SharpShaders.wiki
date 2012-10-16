@@ -7,20 +7,15 @@
 Here is what a basic diffuse shader might look like written in F#.
 
 ```fsharp
-type Shader(scene:[SceneConstants](#scene-constants),  
-            obj:[ObjectConstants](#object-constants),  
-            mat:[MaterialConstants](#material-constants)) =  
-```
-```fsharp
-&nbsp;&nbsp;&nbsp;&nbsp;[< ShaderMethod >]  
-&nbsp;&nbsp;&nbsp;&nbsp;member m.vertex(input:[VSInput](#vertex-shader-input)) =
-  
+type Shader(scene:SceneConstants,  
+            obj:ObjectConstants,  
+            mat:MaterialConstants) =  
+[< ShaderMethod >]  
+member m.vertex(input:VSInput) =
             PSInput(input.Position * obj.WorldViewProjection,  
                     input.Normal * float3x3(obj.World))    
-```fsharp
-```
-&nbsp;&nbsp;&nbsp;&nbsp;[< ShaderMethod >]  
-&nbsp;&nbsp;&nbsp;&nbsp;member m.pixel(input:[PSInput](#pixel-shader-input)) =
+[< ShaderMethod >]  
+member m.pixel(input:PSInput) =
 
             let color = 
                 input.Normal 
@@ -32,7 +27,7 @@ type Shader(scene:[SceneConstants](#scene-constants),
 
 ```
 This would translate to:
-```fsharp
+```hlsl
 
 	PSInput vertex(VSInput input)
 	{
