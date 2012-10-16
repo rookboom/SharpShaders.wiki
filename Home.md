@@ -147,13 +147,13 @@ This example is of course a bit over simplified. In reality, the parameters to t
         member m.World = w
 
 #####Vertex Shader Input
-    [<Struct; StructLayout(LayoutKind.Sequential)>]
+    [<Struct>]
     type VSInput(p:float4, n:float3) =
         member m.Position = p
         member m.Normal = n
 
 #####Pixel Shader Input
-    [<Struct; StructLayout(LayoutKind.Sequential)>]
+    [<Struct>]
     type PSInput(p:float4, n:float3) =
         member m.PositionHS = p
         member m.Normal = n
