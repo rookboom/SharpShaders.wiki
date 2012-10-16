@@ -1,7 +1,7 @@
 When marshaling data between the the managed world and the CPU/GPU, it is very important to have the correct field packing. For instance:
 
 ```fsharp
-   [<Struct; StructLayout(LayoutKind.Explicit, Size=48)>]
+    [<Struct; StructLayout(LayoutKind.Explicit, Size=48)>]
     type SceneConstants_IfYouDoNotHavePostSharp =
         [<FieldOffset(0)>]  val Eye             : float3
         [<FieldOffset(16)>] val Light  : float3
@@ -18,7 +18,7 @@ When marshaling data between the the managed world and the CPU/GPU, it is very i
 Specifying field offsets explicitly is tedious and error prone. By using Aspect Oriented Programming we can create a rule that will enforce this packing. SharpShaders includes the *ConstantPacking* aspect that can be applied to structures that need to be marshaled to the GPU:
 
 ```fsharp
-   [<Struct; ConstantPacking>]
+    [<Struct; ConstantPacking>]
     type SceneConstants(eye:float3, light:float3, ambientLight:float3, lightRangeSquared:float32) =
         member m.Eye = eye
         member m.Light = light
