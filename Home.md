@@ -33,7 +33,7 @@ Here is what a basic diffuse shader might look like written in F#.
 
 </code>
 This would translate to:
-<code>
+'''ruby
 
 	PSInput vertex(VSInput input)
 	{
@@ -49,7 +49,7 @@ This would translate to:
 		return float4(color,1);
 	};
 
-</code>
+'''
 ## Why on earth?
 There are a couple of reasons why it would be desirable to write shader code in F#:
 
