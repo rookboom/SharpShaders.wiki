@@ -15,7 +15,7 @@ When marshaling data between the the managed world and the CPU/GPU, it is very i
             LightRangeSquared = lightRange }
 ```
 
-Specifying field offsets explicitly is tedious and error prone. By using Aspect Oriented Programming we can create a rule that will enforce this packing. SharpShaders includes the *ConstantPacking* aspect that can be applied to structures that need to be marshaled to the GPU:
+Specifying field offsets explicitly is tedious and error prone. By using Aspect Oriented Programming we can create a rule that will enforce this packing. SharpShaders includes the *ConstantPacking* aspect that can be applied to structures that need to be marshaled to the GPU. At compile time the *FieldOffsetAttribute*s will automatically be added to the fields of the struct and the size of the struct will be explicitly set.
 
 ```fsharp
     [<Struct; ConstantPacking>]
