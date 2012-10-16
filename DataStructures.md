@@ -15,7 +15,7 @@ When marshaling data between the the managed world and the CPU/GPU, it is very i
             LightRangeSquared = lightRange }
 ```
 
-Specifying field offsets explicitly is tedious and error prone. By using Aspect Oriented Programming we can create a rule that will enforce this packing for all structures marked with the **ConstantPacking** attribute:
+Specifying field offsets explicitly is tedious and error prone. By using Aspect Oriented Programming we can create a rule that will enforce this packing for all structures marked with the *ConstantPacking* attribute:
 
 ```fsharp
    [<Struct; ConstantPacking>]
