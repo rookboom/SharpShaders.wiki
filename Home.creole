@@ -12,35 +12,34 @@ type Shader(scene:SceneConstants,
             mat:MaterialConstants) =  
 [< ShaderMethod >]  
 member m.vertex(input:VSInput) =
-            PSInput(input.Position * obj.WorldViewProjection,  
-                    input.Normal * float3x3(obj.World))    
+    PSInput(input.Position * obj.WorldViewProjection,  
+            input.Normal * float3x3(obj.World))    
 [< ShaderMethod >]  
 member m.pixel(input:PSInput) =
-
-            let color = 
-                input.Normal 
-                |> normalize
-                |> dot -scene.LightDirection
-                |> mul mat.Diffuse
-				|> saturate
-            float4(color, 1.0f)
+    let color = 
+        input.Normal 
+        |> normalize
+        |> dot -scene.LightDirection
+        |> mul mat.Diffuse
+	|> saturate
+    float4(color, 1.0f)
 
 ```
 This would translate to:
-```ruby
+```c
 
 	PSInput vertex(VSInput input)
 	{
-		PSInput o;
+	    PSInput o;
 	    o.PositionHS = mul(input.Position,WorldViewProjection);
-		o.Normal = mul(input.Normal,(float3x3)(World));
+	    o.Normal = mul(input.Normal,(float3x3)(World));
 	    return o;
 	};
 	
 	float4 pixel(PSInput input) : SV_TARGET
 	{
-		float3 color = saturate(mul(Diffuse,dot(-(LightDirection),normalize(input.Normal))));  
-		return float4(color,1);
+	    float3 color = saturate(mul(Diffuse,dot(-(LightDirection),normalize(input.Normal))));  
+	    return float4(color,1);
 	};
 
 ```
