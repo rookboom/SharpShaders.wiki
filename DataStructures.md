@@ -3,9 +3,9 @@ When marshaling data between the the managed world and the CPU/GPU, it is very i
 ```fsharp
     [<Struct; StructLayout(LayoutKind.Explicit, Size=48)>]
     type SceneConstants_Explicit =
-        [<FieldOffset(0)>]  val Eye             : float3
+        [<FieldOffset(0)>]  val Eye    : float3
         [<FieldOffset(16)>] val Light  : float3
-        [<FieldOffset(32)>] val AmbientLight    : float3
+        [<FieldOffset(32)>] val AmbientLight       : float3
         [<FieldOffset(44)>] val LightRangeSquared  : float32
         with
         new(eye, light, ambientLight, lightRange) = { 
