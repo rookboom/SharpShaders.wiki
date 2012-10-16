@@ -1,4 +1,4 @@
-When marshaling data between the the managed world and the CPU/GPU, it is very important to have the correct field packing. Data that is intended to be used for shader constants need to conform to the [rules](http://msdn.microsoft.com/en-us/library/windows/desktop/bb509632.aspx)defined for HLSL constants. For instance:
+When marshaling data between the the managed world and the CPU/GPU, it is very important to have the correct field packing. Data that is intended to be used for shader constants need to conform to the [rules](http://msdn.microsoft.com/en-us/library/windows/desktop/bb509632.aspx) defined for HLSL constants. For instance:
 
 ```fsharp
     [<Struct; StructLayout(LayoutKind.Explicit, Size=48)>]
