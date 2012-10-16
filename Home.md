@@ -131,22 +131,17 @@ This example is of course a bit over simplified. In reality, the parameters to t
 
 ##Data Structures
 #####Scene Constants
-
-	[<Struct; StructLayout(LayoutKind.Explicit, Size=16)>]
-    type SceneConstants =
-        [<FieldOffset(0)>]  val LightDirection : float3
-        with
-        new(lightDir) = { LightDirection = lightDir}
+    [<Struct; ConstantPacking>]
+    type SceneConstants(lightDir:float3) =
+        member m.LightDirection = lightDir
 
 #####Material Constants
-    [<Struct; StructLayout(LayoutKind.Explicit, Size=16)>]
-    type MaterialConstants =
-        [<FieldOffset(0)>]  val Diffuse : float3
-        with
-        new(diffuse) = { Diffuse = diffuse}
+    [<Struct; ConstantPacking>]
+    type MaterialConstants(diffuse:float3) =
+        member m.Diffuse = diffuse
 
 #####Object Constants
-    [<Struct; StructLayout(LayoutKind.Sequential)>]
+    [<Struct; ConstantPacking>]
     type ObjectConstants(wvp:float4x4, w:float4x4) =
         member m.WorldViewProjection = wvp
         member m.World = w
