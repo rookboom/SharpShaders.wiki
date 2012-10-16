@@ -27,7 +27,7 @@ member m.pixel(input:PSInput) =
 
 ```
 This would translate to:
-```hlsl
+```ruby
 
 	PSInput vertex(VSInput input)
 	{
