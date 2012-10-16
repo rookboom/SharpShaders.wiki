@@ -6,20 +6,20 @@
 ## F# Shaders
 Here is what a basic diffuse shader might look like written in F#.
 
-<code>
+```fsharp
     type Shader(  
  				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scene:[SceneConstants](#scene-constants),  
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obj:[ObjectConstants](#object-constants),  
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mat:[MaterialConstants](#material-constants)) =  
-</code>
-<code>
+```
+```fsharp
 &nbsp;&nbsp;&nbsp;&nbsp;[< ShaderMethod >]  
 &nbsp;&nbsp;&nbsp;&nbsp;member m.vertex(input:[VSInput](#vertex-shader-input)) =
   
             PSInput(input.Position * obj.WorldViewProjection,  
                     input.Normal * float3x3(obj.World))    
-</code>
-<code>
+```fsharp
+```
 &nbsp;&nbsp;&nbsp;&nbsp;[< ShaderMethod >]  
 &nbsp;&nbsp;&nbsp;&nbsp;member m.pixel(input:[PSInput](#pixel-shader-input)) =
 
@@ -31,9 +31,9 @@ Here is what a basic diffuse shader might look like written in F#.
 				|> saturate
             float4(color, 1.0f)
 
-</code>
+```
 This would translate to:
-'''ruby
+```fsharp
 
 	PSInput vertex(VSInput input)
 	{
@@ -49,7 +49,7 @@ This would translate to:
 		return float4(color,1);
 	};
 
-'''
+```
 ## Why on earth?
 There are a couple of reasons why it would be desirable to write shader code in F#:
 
@@ -69,7 +69,7 @@ F# allows you express computations in a very natural, declaritive way without po
 
 Written as a function in HLSL, we have to explicitly declare the input and output types, add brackets and semicolons to help the compiler understand what we want to do. Worse though, we have to write the logic almost completely in reverse, which makes the code harder to understand:  
 
-<code>
+```fsharp
 float4 color(float3 normal, float3 lightDirection, float4 materialDiffuse)
 {
 
@@ -78,10 +78,10 @@ float4 color(float3 normal, float3 lightDirection, float4 materialDiffuse)
 				dot(-lightDirection, 
 					normalize(normal)));
 }
-</code>  
+```  
 
 In F# we only have to declare types where the compiler is not able to infer it due to ambiguity. Furthermore, we can preserve the logical order by using the pipelining operator:
-<code>
+```fsharp
 
     let color normal lightDirection (materialDiffuse:float4) =  
             normal   
@@ -89,7 +89,7 @@ In F# we only have to declare types where the compiler is not able to infer it d
             |> dot -lightDirection
             |> mul materialDiffuse.rgb
             |> saturate
-</code> 
+``` 
 
 Of course since F# is integrated into Visual Studio, it also has several other benefits such as  
 
@@ -122,39 +122,45 @@ To translate this small snippet to HLSL, we just need to map the *op_Multiply* f
 #### Pattern Matching
 F# is not the only language that is able to be easily converted to an expression tree. C# Expressions for example offer similiar functionality. However, F#'s powerful pattern matching capibilities makes it much easier for us to evaluate these recursive data structures.
 
-<code> match(expr) with<br>
+```fsharp
+ match(expr) with<br>
 | Call(_, opMultiply, param1, param2) -> sprintf "mul(%s,%s)" param1.Name param2.Name<br>
 | _ -> failwith "Unsupported expression..."
-</code>
+```
 
 This example is of course a bit over simplified. In reality, the parameters to the mul operator could themselves be expressions. Fortunately F# pattern matching makes parsing recursive data structures a breeze and one can whip up a basic translator in less than 200 lines of code. A basic implementation can be found in the [SharpShaders project on GitHub](http://example.com/ "Title") .
 
 ##Data Structures
 #####Scene Constants
+```fsharp
     [<Struct; ConstantPacking>]
     type SceneConstants(lightDir:float3) =
         member m.LightDirection = lightDir
-
+```
 #####Material Constants
+```fsharp
     [<Struct; ConstantPacking>]
     type MaterialConstants(diffuse:float3) =
         member m.Diffuse = diffuse
-
+```
 #####Object Constants
+```fsharp
     [<Struct; ConstantPacking>]
     type ObjectConstants(wvp:float4x4, w:float4x4) =
         member m.WorldViewProjection = wvp
         member m.World = w
-
+```
 #####Vertex Shader Input
+```fsharp
     [<Struct>]
     type VSInput(p:float4, n:float3) =
         member m.Position = p
         member m.Normal = n
-
+```
 #####Pixel Shader Input
+```fsharp
     [<Struct>]
     type PSInput(p:float4, n:float3) =
         member m.PositionHS = p
         member m.Normal = n
-</code>
+```
