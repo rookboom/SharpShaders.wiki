@@ -7,10 +7,9 @@
 Here is what a basic diffuse shader might look like written in F#.
 
 ```fsharp
-    type Shader(  
- 				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scene:[SceneConstants](#scene-constants),  
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obj:[ObjectConstants](#object-constants),  
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mat:[MaterialConstants](#material-constants)) =  
+type Shader(scene:[SceneConstants](#scene-constants),  
+            obj:[ObjectConstants](#object-constants),  
+            mat:[MaterialConstants](#material-constants)) =  
 ```
 ```fsharp
 &nbsp;&nbsp;&nbsp;&nbsp;[< ShaderMethod >]  
