@@ -84,7 +84,7 @@ In F# we only have to declare types where the compiler is not able to infer it d
             |> mul materialDiffuse.rgb
             |> saturate
 
-``` 
+```
 
 Of course since F# is integrated into Visual Studio, it also has several other benefits such as  
 
@@ -102,10 +102,11 @@ If you are obsessive compulsive about things like unit testing and code coverage
 In F#, a unique language feature called *quotations*, allows you to retrieve the expression tree for any given piece of F# code. An expression tree is a description of the desired computation, rather than the computation itself. This is very useful for running queries (written in F#) on a remote database, where it will be translated to TSQL. We can use this same mechanism to easily translate our desired computations into something that can be executed on a GPU.
 
 From the statements:
-> let pos = Vector4(1.0f,0.0f,0.0f,1.0f)<br>
+```fsharp
+let pos = Vector4(1.0f,0.0f,0.0f,1.0f)<br>
 let worldMatrix = Matrix.identity<br>
- let expr = <@pos * worldMatrix@>
-
+let expr = <@pos * worldMatrix@>
+```
 we get the following expression:
 
 > val expr : Quotations.Expr< Vector4 > =
