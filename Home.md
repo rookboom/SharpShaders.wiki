@@ -1,6 +1,5 @@
 **SharpShaders** is a library that allows you to write GPU shader code in F#.
-
-{{https://github.com/rookboom/SharpShaders/raw/master/Golfball.jpg|GolfBall Sample}}
+![Blinn Phong Shader](https://github.com/rookboom/SharpShaders/raw/master/Golfball.jpg)
 
 ##F# Shaders
 Here is what a basic diffuse shader might look like written in F#.
