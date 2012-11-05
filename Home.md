@@ -70,6 +70,7 @@ float4 color(float3 normal, float3 lightDirection, float4 materialDiffuse)
 				dot(-lightDirection, 
 					normalize(normal)));
 }
+
 ```  
 
 In F# we only have to declare types where the compiler is not able to infer it due to ambiguity. Furthermore, we can preserve the logical order by using the pipelining operator:
@@ -81,6 +82,7 @@ In F# we only have to declare types where the compiler is not able to infer it d
             |> dot -lightDirection
             |> mul materialDiffuse.rgb
             |> saturate
+
 ``` 
 
 Of course since F# is integrated into Visual Studio, it also has several other benefits such as  
@@ -118,6 +120,7 @@ F# is not the only language that is able to be easily converted to an expression
  match(expr) with<br>
 | Call(_, opMultiply, param1, param2) -> sprintf "mul(%s,%s)" param1.Name param2.Name<br>
 | _ -> failwith "Unsupported expression..."
+
 ```
 
 This example is of course a bit over simplified. In reality, the parameters to the mul operator could themselves be expressions. Fortunately F# pattern matching makes parsing recursive data structures a breeze and one can whip up a basic translator in less than 200 lines of code. A basic implementation can be found in the [SharpShaders project on GitHub](http://example.com/ "Title") .
