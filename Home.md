@@ -62,6 +62,7 @@ F# allows you express computations in a very natural, declaritive way without po
 Written as a function in HLSL, we have to explicitly declare the input and output types, add brackets and semicolons to help the compiler understand what we want to do. Worse though, we have to write the logic almost completely in reverse, which makes the code harder to understand:  
 
 ```fsharp
+
 float4 color(float3 normal, float3 lightDirection, float4 materialDiffuse)
 {
 
@@ -71,7 +72,7 @@ float4 color(float3 normal, float3 lightDirection, float4 materialDiffuse)
 					normalize(normal)));
 }
 
-```  
+```
 
 In F# we only have to declare types where the compiler is not able to infer it due to ambiguity. Furthermore, we can preserve the logical order by using the pipelining operator:
 ```fsharp
