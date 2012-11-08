@@ -42,6 +42,7 @@ This would translate to:
 	};
 
 ```
+[Why](Why)
 ## How
 #### Expression Trees
 In F#, a unique language feature called *quotations*, allows you to retrieve the expression tree for any given piece of F# code. An expression tree is a description of the desired computation, rather than the computation itself. This is very useful for running queries (written in F#) on a remote database, where it will be translated to TSQL. We can use this same mechanism to easily translate our desired computations into something that can be executed on a GPU.
