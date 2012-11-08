@@ -4,7 +4,7 @@
 
 [Why write shaders in F#?](wiki/Why-write-shaders-in-F%23%3F) 
 
-[Shader tranlation using code quotations](wiki/Code-quotations) 
+[Shader translation using code quotations](wiki/Code-quotations) 
 ####Examples
 
 - [Simple Gouraud Shader](wiki/Colored-Cube)
