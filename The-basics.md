@@ -7,11 +7,11 @@ Here is what a basic gouraud shader might look like written in F#.
 type Shader(scene:SceneConstants,  
             obj:ObjectConstants,  
             mat:MaterialConstants) =  
-[< ShaderMethod >]  
+[< ShaderEntry >]  
 member m.vertex(input:VSInput) =
     PSInput(input.Position * obj.WorldViewProjection,  
             input.Normal * float3x3(obj.World))    
-[< ShaderMethod >]  
+[< ShaderEntry >]  
 member m.pixel(input:PSInput) =
     let color = 
         input.Normal 
