@@ -22,7 +22,7 @@ member m.pixel(input:PSInput) =
     float4(color, 1.0f)
 
 ```
-At runtime, this would translate to:
+At runtime, this would be translated to the following HLSL:
 ```c
 
 	PSInput vertex(VSInput input)
