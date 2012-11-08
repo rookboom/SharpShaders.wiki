@@ -7,6 +7,6 @@
 [Shader translation using code quotations](wiki/Code-quotations) 
 ####Examples
 
-- [Simple Gouraud Shader](wiki/Colored-Cube)
+- [Basic Gouraud Shader](wiki/The-basics)
 - [Blinn Phong Shader](wiki/Blinn-Phong)
 - [Bump Shader using Perlin noise](wiki/Perlin-Noise)
