@@ -1,7 +1,7 @@
 ![Blinn Phong Shader](https://github.com/rookboom/SharpShaders/raw/master/wiki/ColoredCube.jpg)
 
 
-Here is what a basic diffuse shader might look like written in F#.
+Here is what a basic gouraud shader might look like written in F#.
 
 ```fsharp
 type Shader(scene:SceneConstants,  
