@@ -1,3 +1,6 @@
+![Blinn Phong Shader](https://github.com/rookboom/SharpShaders/raw/master/ColoredCube.jpg)
+
+
 Here is what a basic diffuse shader might look like written in F#.
 
 ```fsharp
