@@ -2,11 +2,10 @@
 
 ![Blinn Phong Shader](https://github.com/rookboom/SharpShaders/raw/master/wiki/Golfball.jpg)
 
-[Why write shaders in F#?](wiki/Why)
-[Code quotations](wiki/Why)
+[Why write shaders in F#?](wiki/Why-write-shaders-in-F%23%3F)
+[Code quotations](wiki/Code-quotations)
 ####Examples
 
-- [Simple Gouraud Shader](wiki/Why)
-- [Blinn Phong Shader](wiki/Why)
-- [Bump Shader using Perlin noise](wiki/Why)
-
+- [Simple Gouraud Shader](wiki/Colored-Cube)
+- [Blinn Phong Shader](wiki/Blinn-Phong)
+- [Bump Shader using Perlin noise](wiki/Perlin-Noise)
