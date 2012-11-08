@@ -3,7 +3,8 @@
 ![Blinn Phong Shader](https://github.com/rookboom/SharpShaders/raw/master/wiki/Golfball.jpg)
 
 [Why write shaders in F#?](wiki/Why-write-shaders-in-F%23%3F) 
-[Code quotations](wiki/Code-quotations)
+
+[Code quotations](wiki/Code-quotations) 
 ####Examples
 
 - [Simple Gouraud Shader](wiki/Colored-Cube)
