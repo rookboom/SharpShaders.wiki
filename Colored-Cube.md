@@ -1,0 +1,73 @@
+Here is what a basic diffuse shader might look like written in F#.
+
+```fsharp
+type Shader(scene:SceneConstants,  
+            obj:ObjectConstants,  
+            mat:MaterialConstants) =  
+[< ShaderMethod >]  
+member m.vertex(input:VSInput) =
+    PSInput(input.Position * obj.WorldViewProjection,  
+            input.Normal * float3x3(obj.World))    
+[< ShaderMethod >]  
+member m.pixel(input:PSInput) =
+    let color = 
+        input.Normal 
+        |> normalize
+        |> dot -scene.LightDirection
+        |> mul mat.Diffuse
+	|> saturate
+    float4(color, 1.0f)
+
+```
+This would translate to:
+```c
+
+	PSInput vertex(VSInput input)
+	{
+	    PSInput o;
+	    o.PositionHS = mul(input.Position,WorldViewProjection);
+	    o.Normal = mul(input.Normal,(float3x3)(World));
+	    return o;
+	};
+	
+	float4 pixel(PSInput input) : SV_TARGET
+	{
+	    float3 color = saturate(mul(Diffuse,dot(-(LightDirection),normalize(input.Normal))));  
+	    return float4(color,1);
+	};
+
+```
+##Data Structures
+#####Scene Constants
+```fsharp
+    [<Struct; ConstantPacking>]
+    type SceneConstants(lightDir:float3) =
+        member m.LightDirection = lightDir
+```
+#####Material Constants
+```fsharp
+    [<Struct; ConstantPacking>]
+    type MaterialConstants(diffuse:float3) =
+        member m.Diffuse = diffuse
+```
+#####Object Constants
+```fsharp
+    [<Struct; ConstantPacking>]
+    type ObjectConstants(wvp:float4x4, w:float4x4) =
+        member m.WorldViewProjection = wvp
+        member m.World = w
+```
+#####Vertex Shader Input
+```fsharp
+    [<Struct>]
+    type VSInput(p:float4, n:float3) =
+        member m.Position = p
+        member m.Normal = n
+```
+#####Pixel Shader Input
+```fsharp
+    [<Struct>]
+    type PSInput(p:float4, n:float3) =
+        member m.PositionHS = p
+        member m.Normal = n
+```
