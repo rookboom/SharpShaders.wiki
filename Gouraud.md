@@ -41,6 +41,7 @@ At runtime, this would translate to:
 
 ```
 ##Data Structures
+Note that the [ConstantPacking](wiki/Constant-Packing) attribute will enforce the HLSL packing rules at compile time to facilitate marshalling the data from the Cpu to the Gpu.
 #####Scene Constants
 ```fsharp
     [<Struct; ConstantPacking>]
