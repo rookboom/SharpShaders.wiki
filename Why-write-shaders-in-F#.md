@@ -1,4 +1,3 @@
-## Why on earth?
 There are a couple of reasons why it would be desirable to write shader code in F#:
 
 - [Targeting multiple platforms](#targeting-multiple-platforms)
