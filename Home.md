@@ -1,10 +1,10 @@
 **SharpShaders** is a library that allows you to write GPU shader code in F#.
 
+<img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/ColoredCube.jpg" alt="ColoredCube">
+<img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/Golfball.jpg" alt="Golfball">
 <img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/Marbled.jpg" alt="Marbled">
 <img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/lumpy.jpg" alt="Lumpy">
 <img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/crinkled.jpg" alt="Crinkled">
-<img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/Golfball.jpg" alt="Golfball">
-<img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/ColoredCube.jpg" alt="ColoredCube">
 
 [Why write shaders in F#?](wiki/Why-write-shaders-in-F%23%3F) 
 
