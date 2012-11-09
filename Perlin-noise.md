@@ -2,15 +2,13 @@
 <img width="300" height="225" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/lumpy.jpg" alt="Lumpy">
 <img width="300" height="225" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/crinkled.jpg" alt="Crinkled">
 
+This sample is an implementation of Perlin noise as presented in [Gpu Gems Chapter 5](http://http.developer.nvidia.com/GPUGems/gpugems_ch05.html).
+
+Notable in this sample is the use of higher order functions. Each of the example above uses bump mapping to perturb the normal according to some function. This function can be passed to the bump mapping function to get the desired effect.
 ```fsharp
 module Marble =
     [<ReflectedDefinition>]
-    type Shader(scene:BlinnPhong.SceneConstants,
-                obj:BlinnPhong.ObjectConstants,
-                mat:BlinnPhong.MaterialConstants,
-                permutation:Texture,
-                gradients:Texture,
-                pointSampler:SamplerStateDescription) =
+    type Shader(...) =
 
         let perlin (pos:float3) =
             ...
@@ -49,14 +47,6 @@ module Marble =
             let normal = bump F localPos (normalize input.Normal)
             let intensity = BlinnPhong.intensity scene mat input.PositionWS normal
             float4(intensity, 1.0f)
-
-        [<VertexShader>]
-        member m.vertex(input:Diffuse.VSInput) =
-            let worldPos = input.Position * obj.World
-            PSInput(input.Position * obj.WorldViewProjection,
-                    worldPos.xyz,
-                    input.Position.xyz,
-                    input.Normal * float3x3(obj.World ))   
 
         [<PixelShader>]
         member m.lumpy(input:PSInput) =
