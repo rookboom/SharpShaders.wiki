@@ -4,7 +4,7 @@
 
 This sample is an implementation of Perlin noise as presented by [Ken Perlin](http://http.developer.nvidia.com/GPUGems/gpugems_ch05.html) and [Simon Green](http://http.developer.nvidia.com/GPUGems2/gpugems2_chapter26.html).
 
-Notable in this sample is the use of higher order functions. Each of the example above uses bump mapping to perturb the normal in some way. Different functions can be passed as arguments to the bump mapping function to get the desired effects.
+Notable in this sample is the use of higher order functions. Each of the examples above uses bump mapping to perturb the normal in some way. Different functions can be passed as arguments to the bump mapping function to get the desired effects.
 ```fsharp
 module Marble =
     [<ReflectedDefinition>]
