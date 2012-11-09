@@ -13,35 +13,8 @@ module Marble =
                 pointSampler:SamplerStateDescription) =
 
         let perlin (pos:float3) =
-            let perm2d(pos:float2) = 
-                permutation.Sample(pointSampler, pos)
-
-            let P = fmod(floor(pos), 256.0f) / 256.0f
-            let p = pos - floor(pos)
-            let one = 1.0f / 256.0f
-            let f = p * p * p * (p * (p * 6.0f - 15.0f) + 10.0f)
-
-            // Find the random noise values at the 8 corners of the surrounding unit cube
-
-            let AA = perm2d(P.xy) + P.z
-            // AND ADD BLENDED RESULTS FROM 8 CORNERS OF CUBE
-            let corner = cornerNoise p
-            let left =  float4(corner (AA.x)     0.0f 0.0f 0.0f,
-                               corner (AA.x+one) 0.0f 0.0f 1.0f,
-                               corner (AA.y)     0.0f 1.0f 0.0f,
-                               corner (AA.y+one) 0.0f 1.0f 1.0f)
-            let right = float4(corner (AA.z)     1.0f 0.0f 0.0f,
-                               corner (AA.z+one) 1.0f 0.0f 1.0f,
-                               corner (AA.w)     1.0f 1.0f 0.0f,
-                               corner (AA.w+one) 1.0f 1.0f 1.0f)
-            // Think of the cube vertices as two quads, one at x=0 and one at x=1
-            // Reduce the cube to a single quad by interpolating in x
-            let topDown = lerp(left, right, f.x)
-            // The quad vertices form two line sections, one at y = 0 and one at y = 1
-            // Reduce the quad to a single line section by interpolating in y
-            let frontBack = lerp(topDown.xy, topDown.zw, f.y)
-            // Then reduce the line section to a point by interpolating in z
-            lerpf(frontBack.x, frontBack.y, f.z) 
+            ...
+            ...
 
         let stripes x f =
             let PI = 3.14159265f;
