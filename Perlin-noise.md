@@ -2,7 +2,7 @@
 <img width="300" height="225" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/lumpy.jpg" alt="Lumpy">
 <img width="300" height="225" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/crinkled.jpg" alt="Crinkled">
 
-This sample is an implementation of Perlin noise as presented in [Gpu Gems Chapter 5](http://http.developer.nvidia.com/GPUGems/gpugems_ch05.html).
+This sample is an implementation of Perlin noise as presented in [Gpu Gems Chapter 5](http://http.developer.nvidia.com/GPUGems/gpugems_ch05.html) and [Gpu Gems 2 Chapter 26](http://http.developer.nvidia.com/GPUGems2/gpugems2_chapter26.html).
 
 Notable in this sample is the use of higher order functions. Each of the example above uses bump mapping to perturb the normal in some way. Different functions can be passed as arguments to the bump mapping function to get the desired effects.
 ```fsharp
