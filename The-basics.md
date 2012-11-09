@@ -4,14 +4,15 @@
 Here is what a basic gouraud shader might look like written in F#.
 
 ```fsharp
+[<ReflectedDefinition>]
 type Shader(scene:SceneConstants,  
             obj:ObjectConstants,  
             mat:MaterialConstants) =  
-[< ShaderEntry >]  
+[<VertexShader>]  
 member m.vertex(input:VSInput) =
     PSInput(input.Position * obj.WorldViewProjection,  
             input.Normal * float3x3(obj.World))    
-[< ShaderEntry >]  
+[<PixelShader>]  
 member m.pixel(input:PSInput) =
     let color = 
         input.Normal 
