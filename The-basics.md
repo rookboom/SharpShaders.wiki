@@ -4,7 +4,6 @@
 Here is what a basic gouraud shader might look like written in F#.
 
 ```fsharp
-[<ReflectedDefinition>]
 type Shader(scene:SceneConstants,  
             obj:ObjectConstants,  
             mat:MaterialConstants) =  
