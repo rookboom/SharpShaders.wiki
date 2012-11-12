@@ -32,7 +32,7 @@ let crinkled = ...
 let mutable surface = marble
 
 [<PixelShader>]
-member m.crinkled(input:PSInput) =
+member m.pixel(input:PSInput) =
     surface input
 ```
   At runtime the surface shader can be swapped:
