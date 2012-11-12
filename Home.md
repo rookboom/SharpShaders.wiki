@@ -38,5 +38,5 @@ member m.crinkled(input:PSInput) =
 At runtime the surface shader can be swapped:
 
 ``` fsharp
-
+ps.surface <- ps.crinkled
 ```
