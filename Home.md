@@ -14,3 +14,18 @@
 - [Basic Gouraud Shader](wiki/The-basics)
 - [Blinn Phong Shader](wiki/Blinn-Phong)
 - [Bump Shader using Perlin noise](wiki/Perlin-Noise)
+
+####Future Work
+
+- Runtime code compilation
+  - It should be possible to edit an F# shader and immediately see the result at runtime (if the changed shader compiles of course)
+- Dynamic Shader Linking
+  - The *Dynamic* attribute on shader functions should indicate that this function can be swapped at runtime
+```fsharp
+[<Dynamic>]
+let marble = ...
+[<Dynamic>]
+let lumpy = ...
+[<Dynamic>]
+let crinkled = ...
+```
