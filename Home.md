@@ -28,4 +28,10 @@ let marble = ...
 let lumpy = ...
 [<Dynamic>]
 let crinkled = ...
+
+let surface = marble
+
+[<PixelShader>]
+member m.crinkled(input:PSInput) =
+    surface input
 ```
