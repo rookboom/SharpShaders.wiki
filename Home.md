@@ -8,7 +8,7 @@
 
 [Why write shaders in F#?](wiki/Why-write-shaders-in-F%23%3F) 
 
-[Shader translation using code quotations](wiki/Code-quotations) 
+[Code Quotations - the secret sauce](wiki/Code-quotations) 
 ####Examples
 
 - [Basic Gouraud Shader](wiki/The-basics)
