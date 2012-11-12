@@ -35,8 +35,7 @@ let mutable surface = marble
 member m.crinkled(input:PSInput) =
     surface input
 ```
-At runtime the surface shader can be swapped:
-
-``` fsharp
-ps.surface <- ps.crinkled
-```
+  At runtime the surface shader can be swapped:
+  ``` fsharp
+  ps.surface <- ps.crinkled
+  ```
