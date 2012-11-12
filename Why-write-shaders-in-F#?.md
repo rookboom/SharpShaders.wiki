@@ -20,11 +20,7 @@ Written as a function in HLSL, we have to explicitly declare the input and outpu
 
 float4 color(float3 normal, float3 lightDirection, float4 materialDiffuse)
 {
-
-	return saturate(
-			mul(materialDiffuse.rgb, 
-				dot(-lightDirection, 
-					normalize(normal)));
+	return saturate(mul(materialDiffuse.rgb,dot(-lightDirection,normalize(normal)));
 }
 
 ```
