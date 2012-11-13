@@ -6,9 +6,14 @@
 <img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/lumpy.jpg" alt="Lumpy">
 <img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/crinkled.jpg" alt="Crinkled">
 
-[Why write shaders in F#?](wiki/Why-write-shaders-in-F%23%3F) 
+####[Why write shaders in F#?](wiki/Why-write-shaders-in-F%23%3F) 
+- [Targeting multiple platforms](wiki/Why-write-shaders-in-F%23%3F/#targeting-multiple-platforms)
+- [Code Sharing](#code-sharing)
+- [Unit Testing](#unit-testing)
+- [Syntactic sugar](#syntactic-sugar)
+- Because it's FUN!
 
-[The Secret Sauce: Code Quotations](wiki/Code-quotations) 
+####[The Secret Sauce: Code Quotations](wiki/Code-quotations) 
 ####Examples
 
 - [Basic Gouraud Shader](wiki/The-basics)
