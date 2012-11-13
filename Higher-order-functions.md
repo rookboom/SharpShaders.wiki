@@ -46,8 +46,7 @@ module Marble =
                 let dF = float3(fx-f0,fy-f0,fz-f0)/epsilon
                 normal - dF|> normalize
 
-            let color = BlinnPhong.surfaceColor scene mat input.PositionWS perturbedNormal
-            float4(color, 1.0f)
+            BlinnPhong.surfaceColor scene mat input.PositionWS perturbedNormal
 
         [<PixelShader>]
         member m.lumpy input =
