@@ -1,10 +1,14 @@
 There are a couple of reasons why it would be desirable to write shader code in F#:
 
+- [Higher order functions] (#higher-order-functions)
 - [Targeting multiple platforms](#targeting-multiple-platforms)
 - [Code Sharing](#code-sharing)
 - [Unit Testing](#unit-testing)
 - [Syntactic sugar](#syntactic-sugar)
 - Because it's [FUN](http://en.wikipedia.org/wiki/Fun)!
+
+#### Higher order functions
+It is often useful to pass functions as arguments to other functions. Although there have been [valiant attempts](http://code4k.blogspot.ca/2011/11/advanced-hlsl-using-closures-and.html) at coercing HLSL into allowing the use of higher order functions, the resulting code as a bit cumbersome.
 
 ####Targeting multiple platforms
 In game programming, we seldom have the luxury of developing for a single platform. We need to write code that will run on anything from an iPhone to a PC. Some cross platform game engines, allow you to write shader code in a proprietary language which gets translated to either HLSL for DirectX based platforms, or GLSL for OpenGL based platforms. There are good reasons for creating a language from scratch, but it certainly is quite an endeavor. You need to create a lexer and a parser to translate the text in to meaningful expressions. Only then can you start translating these expressions into other languages such as HLSL or GLSL. Thanks to a language feature called *Quotations*, translating F# to another language turns out to be much simpler than one might expect. Having said that, at the moment SharpShaders are only focussing on translating F# to HLSL.
