@@ -23,7 +23,7 @@
 ####Future Work
 
 - Runtime code compilation
-  - It should be possible to edit an F# shader and immediately see the result at runtime (if the changed shader compiles of course)
+  - It should be possible to edit an F# shader and immediately see the result at runtime.
 - Geometry, Hull, Domain, Compute Shaders
 - Dynamic Shader Linking
   - The *Dynamic* attribute on shader functions should indicate that this function can be swapped at runtime
