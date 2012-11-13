@@ -10,7 +10,7 @@
 - [Targeting multiple platforms](wiki/Why-write-shaders-in-F%23%3F/#targeting-multiple-platforms)
 - [Code Sharing](wiki/Why-write-shaders-in-F%23%3F/#code-sharing)
 - [Unit Testing](wiki/Why-write-shaders-in-F%23%3F/#unit-testing)
-- [Syntactic sugar](wiki/Why-write-shaders-in-F%23%3F/#syntactic-sugar)
+- [Syntactic sugar](wiki/Why-write-shaders-in-F%23%3F#syntactic-sugar)
 - Because it's FUN!
 
 ####[The Secret Sauce: Code Quotations](wiki/Code-quotations) 
