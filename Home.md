@@ -13,7 +13,7 @@
 
 - [Basic Gouraud Shader](wiki/The-basics)
 - [Blinn Phong Shader](wiki/Blinn-Phong)
-- [Bump Shader using Perlin noise](wiki/Perlin-Noise)
+- [Higher order functions](wiki/Perlin-Noise)
 
 ####Future Work
 
