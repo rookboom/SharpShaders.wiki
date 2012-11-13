@@ -7,11 +7,11 @@
 <img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/crinkled.jpg" alt="Crinkled">
 
 ####[Why write shaders in F#?](wiki/Why-write-shaders-in-F%23%3F) 
-- [Targeting multiple platforms](wiki/Why-write-shaders-in-F%23%3F/#targeting-multiple-platforms)
-- [Code Sharing](wiki/Why-write-shaders-in-F%23%3F/#code-sharing)
-- [Unit Testing](wiki/Why-write-shaders-in-F%23%3F/#unit-testing)
-- [Syntactic sugar](wiki/Why-write-shaders-in-F%23%3F#syntactic-sugar)
-- Because it's FUN!
+- [Targeting multiple platforms](wiki/Why-write-shaders-in-F%23%3F)
+- [Code Sharing](wiki/Why-write-shaders-in-F%23%3F)
+- [Unit Testing](wiki/Why-write-shaders-in-F%23%3F)
+- [Syntactic sugar](wiki/Why-write-shaders-in-F%23%3F)
+- Because it's [FUN](http://en.wikipedia.org/wiki/Fun)!
 
 ####[The Secret Sauce: Code Quotations](wiki/Code-quotations) 
 ####Examples
