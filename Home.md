@@ -18,7 +18,7 @@
 
 - [Basic Gouraud Shader](wiki/The-basics)
 - [Blinn Phong Shader](wiki/Blinn-Phong)
-- [Higher order functions](wiki/Perlin-Noise)
+- [Higher order functions](wiki/Higher-order-functions)
 
 ####Future Work
 
