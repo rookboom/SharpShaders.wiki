@@ -13,13 +13,12 @@ member m.vertex(input:VSInput) =
             input.Normal * float3x3(obj.World))    
 [<PixelShader>]  
 member m.pixel(input:PSInput) =
-    let color = 
-        input.Normal 
-        |> normalize
-        |> dot -scene.LightDirection
-        |> mul mat.Diffuse
-	|> saturate
-    float4(color, 1.0f)
+    input.Normal 
+    |> normalize
+    |> dot -scene.LightDirection
+    |> mul mat.Diffuse
+    |> saturate
+    |> withAlpha 1.0f
 
 ```
 At runtime, this would be translated to the following HLSL:
