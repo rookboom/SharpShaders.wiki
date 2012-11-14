@@ -28,14 +28,12 @@
 - Dynamic Shader Linking
   - The *Dynamic* attribute on shader functions should indicate that this function can be swapped at runtime
 ```fsharp
-[<Dynamic>]
 let marble = ...
-[<Dynamic>]
 let lumpy = ...
-[<Dynamic>]
 let crinkled = ...
 
-let mutable surface = marble
+[<Dynamic>]
+member m.surface = marble
 
 [<PixelShader>]
 member m.pixel(input:PSInput) =
