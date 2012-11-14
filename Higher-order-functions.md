@@ -8,7 +8,7 @@ Notable in this sample is the use of higher order functions. Each of the example
 
 The details of the perlin noise calculation is elided below. You can find the full source code [here](https://github.com/rookboom/SharpShaders/edit/master/Shaders/Perlin.fs)
 ```fsharp
-module Marble =
+module Perlin =
     [<ReflectedDefinition>]
     type Shader(...) =
 
