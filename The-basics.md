@@ -34,8 +34,8 @@ At runtime, this would be translated to the following HLSL:
 	
 	float4 pixel(PSInput input) : SV_TARGET
 	{
-	    float3 color = saturate(mul(Diffuse,dot(-(LightDirection),normalize(input.Normal))));  
-	    return float4(color,1);
+	    float3 temp = saturate(mul(Diffuse,dot(-(LightDirection),normalize(input.Normal))));  
+	    return float4(temp,1);
 	};
 
 ```
