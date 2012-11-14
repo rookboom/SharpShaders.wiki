@@ -40,7 +40,7 @@ At runtime, this would be translated to the following HLSL:
 
 ```
 ##Data Structures
-Note that the [ConstantPacking](wiki/Constant-field-packing) attribute will enforce the HLSL packing rules at compile time to facilitate marshalling data from the Cpu to the Gpu.
+The shaders constants are defined below. Note that the [ConstantPacking](wiki/Constant-field-packing) attribute will enforce the HLSL packing rules at compile time to facilitate marshalling data from the Cpu to the Gpu.
 #####Scene Constants
 ```fsharp
     [<Struct; ConstantPacking>]
