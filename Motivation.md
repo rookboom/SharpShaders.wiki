@@ -11,7 +11,6 @@ member m.vertex(input:VSInput) =
 [<PixelShader>]  
 member m.pixel(input:PSInput) =
     input.Normal 
-    |> normalize
     |> dot -scene.LightDirection
     |> mul mat.Diffuse
     |> saturate
