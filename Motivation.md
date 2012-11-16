@@ -38,3 +38,9 @@ The equivalent in HLSL would be:
 The pipeline operator allows us to write the computation in the logical order. If I did I code review, I would explain the pixel shader code as follows: You take the input normal, you *dot* it with the negative light direction, multiply the result with the diffuse color, saturate it to keep the values within 0-1 and finally we set the alpha to 1. In HLSL we have to write the logic almost completely in reverse: I want to saturate the value I get when multiplying the diffuse color and the dot product of the negative light direction and the input normal.
 
 Another convenient feature of F# is type inference. F# is not a dynamic language. In fact, it is more strict about types than C is. However, the compiler is smart enough to infer types based on how the variables are used.  
+```fsharp
+let stripes x f =
+    let PI = 3.14159265f;
+    let t = 0.5f + 0.5f * sin(f * 2.0f*PI * x);
+    t * t - 0.5f;
+```
