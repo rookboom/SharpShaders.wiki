@@ -1,4 +1,4 @@
-Not that long ago, the only way to write shader code was by getting down to the metal and program in assembly. The advent of high level shading languages such as Cg, HLSL and GLSL significantly lowered the barrier of entry for shader programming and opened up a world of opportunity for the MUL, ADD and MAD averse. While this was certainly a giant leap, these languages still very much resemble C, which by now is becoming ancient. Modern game engines all in some way make use of higher level languages to increase productivity, even if it means sacrificing some performance. Unity3D for instance supports Javascript and C#. The CryEngine 3 makes use of Lua and also has a .NET scripting plugin called CryMono. So what could shader code look like if written in a modern language? 
+Not that long ago, the only way to write shader code was by getting down to the metal and program in assembly. The advent of high level shading languages such as Cg, HLSL and GLSL significantly lowered the barrier of entry for shader programming and opened up a world of opportunity for the MUL, ADD and MAD averse. While this was certainly a giant leap, these languages still very much resemble C, which by now is becoming ancient. Modern game engines all in some way make use of higher level languages to increase productivity, even if it means sacrificing some performance. Unity3D for instance supports Javascript and C#. The CryEngine 3 makes use of Lua and also has a .NET scripting plugin called CryMono. So what could shader code look like if written in a modern language like F#? 
 
 ```fsharp
 type Shader(scene:SceneConstants,  
@@ -17,7 +17,7 @@ member m.pixel(input:PSInput) =
     |> withAlpha 1.0f
 
 ```
-At runtime, this would be translated to the following HLSL:
+The equivalent in HLSL would be:
 ```c
 
 	PSInput vertex(VSInput input)
@@ -30,8 +30,11 @@ At runtime, this would be translated to the following HLSL:
 	
 	float4 pixel(PSInput input) : SV_TARGET
 	{
-	    float3 temp = saturate(mul(Diffuse,dot(-(LightDirection),normalize(input.Normal))));  
-	    return float4(temp,1);
+	    float3 color = saturate(mul(Diffuse,dot(-(LightDirection),normalize(input.Normal))));  
+	    return float4(color,1);
 	};
 
 ```
+The pipeline operator allows us to write the computation in the logical order. If I did I code review, I would explain the pixel shader code as follows: You take the input normal, you *dot* it with the negative light direction, multiply the result with the diffuse color, saturate it to keep the values within 0-1 and finally we set the alpha to 1. In HLSL we have to write the logic almost completely in reverse: I want to saturate the value I get when multiplying the diffuse color and the dot product of the negative light direction and the input normal.
+
+Another convenient feature of F# is type inference. F# is not a dynamic language. In fact, it is more strict about types than C is. However, the compiler is smart enough to infer types based on how the variables are used.  
