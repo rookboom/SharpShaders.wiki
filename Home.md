@@ -7,6 +7,7 @@
 <img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/crinkled.jpg" alt="Crinkled">
 
 ####[Why write shaders in F#?](wiki/Why-write-shaders-in-F%23%3F) 
+- [Higher order functions] (wiki/Why-write-shaders-in-F%23%3F)
 - [Targeting multiple platforms](wiki/Why-write-shaders-in-F%23%3F)
 - [Code Sharing](wiki/Why-write-shaders-in-F%23%3F)
 - [Unit Testing](wiki/Why-write-shaders-in-F%23%3F)
