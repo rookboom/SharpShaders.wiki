@@ -21,11 +21,16 @@
 - [Blinn Phong Shader](wiki/Blinn-Phong)
 - [Higher order functions](wiki/Higher-order-functions)
 
+####Limitations
+
+SharpShaders is still in its infancy and there are many F# features which cannot be translated to HLSL yet. Keep in mind though that the hardware architecture of GPUs have some limitations of its own. Even something as simple as an *if then else* statement is expensive on GPUs. For this reason, advanced F# features such as such as pattern matching will probably not be supported any time soon.
+
 ####Future Work
 
 - Runtime code compilation
   - It should be possible to edit an F# shader and immediately see the result at runtime.
 - Geometry, Hull, Domain, Compute Shaders
+- Translate tail recursive functions into *while* statements.
 - Dynamic Shader Linking
   - The *Dynamic* attribute on shader functions should indicate that this function can be swapped at runtime
 ```fsharp
