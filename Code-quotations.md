@@ -25,4 +25,4 @@ F# is not the only language that is able to be easily converted to an expression
 
 ```
 
-This example is of course a bit over simplified. In reality, the parameters to the mul operator could themselves be expressions. Fortunately F# pattern matching makes parsing recursive data structures a breeze and one can whip up a basic translator in a few hundred lines of code. A basic implementation can be found in the [SharpShaders project on GitHub](http://example.com/ "Title") .
+This example is of course a bit over simplified. In reality, the parameters to the mul operator could themselves be expressions. Fortunately F# pattern matching makes parsing recursive data structures a breeze and one can whip up a basic translator in a few hundred lines of code.
