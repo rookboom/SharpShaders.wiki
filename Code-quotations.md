@@ -3,9 +3,9 @@ In F#, a unique language feature called *quotations*, allows you to retrieve the
 
 From the statements:
 ```fsharp
-let pos = Vector4(1.0f,0.0f,0.0f,1.0f)<br>
-let worldMatrix = Matrix.identity<br>
-let expr = <@pos * worldMatrix@>
+    let pos = Vector4(1.0f,0.0f,0.0f,1.0f)
+    let worldMatrix = Matrix.identity
+    let expr = <@pos * worldMatrix@>
 ```
 we get the following expression:
 
