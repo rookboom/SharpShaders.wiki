@@ -9,9 +9,9 @@
 ## Why write shaders in F#?
 - [Higher order functions](wiki/Why-write-shaders-in-FSharp%3F)
 - [Targeting multiple platforms](wiki/Why-write-shaders-in-FSharp%3F)
-- [Code Sharing](wiki/Why-write-shaders-in-FSharp)
-- [Unit Testing](wiki/Why-write-shaders-in-FSharp)
-- [Syntactic sugar](wiki/Why-write-shaders-in-FSharp)
+- [Code Sharing](wiki/Why-write-shaders-in-FSharp%3F)
+- [Unit Testing](wiki/Why-write-shaders-in-FSharp%3F)
+- [Syntactic sugar](wiki/Why-write-shaders-in-FSharp%3F)
 - Because it's [FUN](http://en.wikipedia.org/wiki/Fun)!
 
 ## [The Secret Sauce: Code Quotations](wiki/Code-quotations) 
