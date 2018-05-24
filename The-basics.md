@@ -39,35 +39,35 @@ At runtime, this would be translated to the following HLSL:
 	};
 
 ```
-##Data Structures
+## Data Structures
 The shaders constants are defined below. Note that the [ConstantPacking](constant-field-packing) attribute will enforce the HLSL packing rules at compile time to facilitate marshalling data from the Cpu to the Gpu.
-#####Scene Constants
+##### Scene Constants
 ```fsharp
     [<Struct; ConstantPacking>]
     type SceneConstants(lightDir:float3) =
         member m.LightDirection = lightDir
 ```
-#####Material Constants
+##### Material Constants
 ```fsharp
     [<Struct; ConstantPacking>]
     type MaterialConstants(diffuse:float3) =
         member m.Diffuse = diffuse
 ```
-#####Object Constants
+##### Object Constants
 ```fsharp
     [<Struct; ConstantPacking>]
     type ObjectConstants(wvp:float4x4, w:float4x4) =
         member m.WorldViewProjection = wvp
         member m.World = w
 ```
-#####Vertex Shader Input
+##### Vertex Shader Input
 ```fsharp
     [<Struct>]
     type VSInput(p:float4, n:float3) =
         member m.Position = p
         member m.Normal = n
 ```
-#####Pixel Shader Input
+##### Pixel Shader Input
 ```fsharp
     [<Struct>]
     type PSInput(p:float4, n:float3) =
