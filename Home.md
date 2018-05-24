@@ -6,8 +6,8 @@
 <img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/lumpy.jpg" alt="Lumpy">
 <img width="160" height="120" src="https://github.com/rookboom/SharpShaders/raw/master/wiki/crinkled.jpg" alt="Crinkled">
 
-## [Why write shaders in F#?] 
-- [Higher order functions] (wiki/Why-write-shaders-in-FSharp)
+## Why write shaders in F#?
+- [Higher order functions](wiki/Why-write-shaders-in-FSharp)
 - [Targeting multiple platforms](wiki/Why-write-shaders-in-FSharp)
 - [Code Sharing](wiki/Why-write-shaders-in-FSharp)
 - [Unit Testing](wiki/Why-write-shaders-in-FSharp)
