@@ -1,6 +1,6 @@
 There are a couple of reasons why it would be desirable to write shader code in F#:
 
-- [Higher order functions] (#higher-order-functions)
+- [Higher order functions](#higher-order-functions)
 - [Targeting multiple platforms](#targeting-multiple-platforms)
 - [Code Sharing](#code-sharing)
 - [Unit Testing](#unit-testing)
